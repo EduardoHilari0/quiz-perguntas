@@ -1,4 +1,8 @@
 /* ===================== Sabichão — estilo ===================== */
+/* Fontes guardadas no próprio projeto: funcionam offline e iguais em qualquer sistema */
+@font-face { font-family: "Bricolage Grotesque"; src: url("../fonts/bricolage.woff2") format("woff2"); font-weight: 500 800; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("../fonts/inter.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+
 :root {
   --papel: #FBF4EA;
   --papel-2: #F4E8D6;
@@ -22,10 +26,13 @@
 }
 
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
 body {
   margin: 0;
   min-height: 100vh;
+  min-height: 100dvh;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  -webkit-font-smoothing: antialiased;
   font-family: var(--fonte);
   color: var(--tinta);
   background:
@@ -35,7 +42,8 @@ body {
   display: flex;
   flex-direction: column;
 }
-button { font: inherit; color: inherit; cursor: pointer; }
+button { font: inherit; color: inherit; cursor: pointer; -webkit-appearance: none; appearance: none; touch-action: manipulation; }
+input { -webkit-appearance: none; appearance: none; }
 button:focus-visible, input:focus-visible { outline: 3px solid var(--laranja); outline-offset: 3px; }
 [hidden] { display: none !important; }
 
@@ -58,7 +66,7 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--laranja); o
   font-family: var(--fonte-titulo); font-weight: 800; font-size: 24px; box-shadow: 3px 3px 0 var(--tinta);
   transform: rotate(-6deg); transition: transform .25s;
 }
-.marca:hover .marca-icone { transform: rotate(6deg) scale(1.05); }
+@media (hover: hover) { .marca:hover .marca-icone { transform: rotate(6deg) scale(1.05); } }
 .marca-nome { font-family: var(--fonte-titulo); font-weight: 800; font-size: 22px; letter-spacing: -.02em; }
 .topo-acoes { display: flex; gap: 10px; }
 .botao-icone {
@@ -66,7 +74,7 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--laranja); o
   box-shadow: 3px 3px 0 var(--tinta); font-size: 19px; display: grid; place-items: center;
   transition: transform .12s, box-shadow .12s;
 }
-.botao-icone:hover { transform: translate(-1px,-1px); box-shadow: 4px 4px 0 var(--tinta); }
+@media (hover: hover) { .botao-icone:hover { transform: translate(-1px,-1px); box-shadow: 4px 4px 0 var(--tinta); } }
 .botao-icone:active { transform: translate(2px,2px); box-shadow: 1px 1px 0 var(--tinta); }
 
 main { position: relative; z-index: 1; flex: 1; width: 100%; max-width: 980px; margin: 0 auto; padding: 12px 20px 40px; }
@@ -94,8 +102,8 @@ h1 em::after {
 }
 .heroi-texto { font-size: 18px; line-height: 1.55; color: var(--tinta-suave); margin: 0; max-width: 560px; }
 .recorde-geral {
-  display: inline-flex; gap: 8px; align-items: center; margin-top: 18px; padding: 8px 14px;
-  background: var(--branco); border: var(--borda); border-radius: 999px; box-shadow: 3px 3px 0 var(--tinta);
+  display: inline-block; margin-top: 18px; padding: 8px 16px; line-height: 1.4;
+  background: var(--branco); border: var(--borda); border-radius: 16px; box-shadow: 3px 3px 0 var(--tinta);
   font-weight: 600; font-size: 14px;
 }
 
@@ -118,7 +126,7 @@ h1 em::after {
 .modo-emoji { font-size: 26px; }
 .modo strong { font-family: var(--fonte-titulo); font-size: 20px; }
 .modo small { color: var(--tinta-suave); font-size: 14px; line-height: 1.4; }
-.modo:hover, .categoria:hover { transform: translate(-2px,-2px); box-shadow: var(--sombra-g); }
+@media (hover: hover) { .modo:hover, .categoria:hover { transform: translate(-2px,-2px); box-shadow: var(--sombra-g); } }
 .modo.selecionado { background: var(--laranja); color: var(--branco); }
 .modo.selecionado small { color: #FFF1E4; }
 
@@ -126,7 +134,7 @@ h1 em::after {
 .categoria { padding: 14px; display: grid; gap: 6px; justify-items: start; position: relative; }
 .categoria .cat-icone {
   font-size: 22px; width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center;
-  background: color-mix(in srgb, var(--c) 18%, white); border: 2px solid var(--tinta);
+  background: #F4EEE6; background: color-mix(in srgb, var(--c) 18%, white); border: 2px solid var(--tinta);
 }
 .categoria strong { font-size: 15px; }
 .categoria small { font-size: 12px; color: var(--tinta-suave); }
@@ -149,15 +157,15 @@ h1 em::after {
   padding: 14px 28px; border: var(--borda); border-radius: 14px; background: var(--tinta); color: var(--papel);
   box-shadow: 4px 4px 0 var(--laranja); transition: transform .12s, box-shadow .12s;
 }
-.botao-principal:hover { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 var(--laranja); }
+@media (hover: hover) { .botao-principal:hover { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 var(--laranja); } }
 .botao-principal:active { transform: translate(2px,2px); box-shadow: 1px 1px 0 var(--laranja); }
 .botao-principal span { display: inline-block; transition: transform .2s; }
-.botao-principal:hover span { transform: translateX(4px); }
+@media (hover: hover) { .botao-principal:hover span { transform: translateX(4px); } }
 .botao-secundario {
   font-weight: 700; padding: 13px 20px; border: var(--borda); border-radius: 14px; background: var(--branco); box-shadow: var(--sombra);
   transition: transform .12s, box-shadow .12s;
 }
-.botao-secundario:hover { transform: translate(-1px,-1px); box-shadow: 5px 5px 0 var(--tinta); }
+@media (hover: hover) { .botao-secundario:hover { transform: translate(-1px,-1px); box-shadow: 5px 5px 0 var(--tinta); } }
 .dica-teclado { margin-top: 18px; font-size: 14px; color: var(--tinta-suave); }
 kbd {
   font-family: var(--fonte); font-size: 12px; font-weight: 700; padding: 2px 7px; border: 2px solid var(--tinta);
@@ -199,7 +207,7 @@ kbd {
 .pergunta-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
 .etiqueta {
   font-size: 13px; font-weight: 700; padding: 5px 11px; border-radius: 999px; border: 2px solid var(--tinta);
-  background: color-mix(in srgb, var(--cat) 18%, white);
+  background: #F4EEE6; background: color-mix(in srgb, var(--cat) 18%, white);
 }
 .nivel { font-size: 14px; letter-spacing: 2px; color: var(--cat); font-weight: 800; }
 .pergunta-texto {
@@ -211,7 +219,7 @@ kbd {
   border: var(--borda); border-radius: 14px; background: var(--papel); box-shadow: 3px 3px 0 var(--tinta);
   font-weight: 600; font-size: 17px; transition: transform .12s, box-shadow .12s, background .2s, opacity .3s;
 }
-.alt:not(:disabled):hover { transform: translate(-2px,-2px); box-shadow: 5px 5px 0 var(--tinta); background: var(--branco); }
+@media (hover: hover) { .alt:not(:disabled):hover { transform: translate(-2px,-2px); box-shadow: 5px 5px 0 var(--tinta); background: var(--branco); } }
 .alt:not(:disabled):active { transform: translate(2px,2px); box-shadow: 1px 1px 0 var(--tinta); }
 .alt .letra {
   flex: none; width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center; font-weight: 800; font-size: 15px;
@@ -242,7 +250,7 @@ kbd {
   background: var(--branco); box-shadow: 3px 3px 0 var(--tinta); font-weight: 700; font-size: 15px; transition: transform .12s, box-shadow .12s;
 }
 .ajuda span { font-family: var(--fonte-titulo); font-weight: 800; color: var(--laranja-escuro); }
-.ajuda:not(:disabled):hover { transform: translate(-1px,-1px); box-shadow: 4px 4px 0 var(--tinta); }
+@media (hover: hover) { .ajuda:not(:disabled):hover { transform: translate(-1px,-1px); box-shadow: 4px 4px 0 var(--tinta); } }
 .ajuda:disabled { opacity: .35; cursor: not-allowed; box-shadow: none; text-decoration: line-through; }
 .link-sair {
   display: block; margin: 22px auto 0; background: none; border: 0; color: var(--tinta-suave); text-decoration: underline; font-size: 14px;
@@ -289,11 +297,12 @@ kbd {
 
 /* ---------- Ranking ---------- */
 dialog {
+  margin: auto; max-width: calc(100% - 28px); overflow: auto; -webkit-overflow-scrolling: touch;
   width: min(560px, calc(100% - 28px)); max-height: 86vh; border: var(--borda); border-radius: 22px; padding: 22px;
   background: var(--papel); color: var(--tinta); box-shadow: 8px 8px 0 var(--tinta);
 }
 dialog[open] { animation: entrar .3s; }
-dialog::backdrop { background: rgba(30,26,22,.55); backdrop-filter: blur(3px); }
+dialog::backdrop { background: rgba(30,26,22,.55); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
 .dialog-cabeca { display: flex; justify-content: space-between; align-items: center; }
 .dialog-cabeca h2 { font-family: var(--fonte-titulo); font-size: 28px; margin: 0; }
 .abas { display: flex; gap: 6px; margin: 16px 0; flex-wrap: wrap; }
@@ -318,7 +327,7 @@ dialog::backdrop { background: rgba(30,26,22,.55); backdrop-filter: blur(3px); }
 
 /* ---------- Toast e rodapé ---------- */
 .toast {
-  position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 120px); z-index: 60;
+  position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translate(-50%, 120px); z-index: 60;
   background: var(--tinta); color: var(--papel); padding: 12px 20px; border-radius: 12px; font-weight: 600;
   transition: transform .3s cubic-bezier(.2,.8,.2,1), opacity .3s; box-shadow: 4px 4px 0 var(--laranja); opacity: 0; visibility: hidden;
 }

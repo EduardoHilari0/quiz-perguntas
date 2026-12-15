@@ -45,6 +45,7 @@
     if (!dados.som) return;
     try {
       audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+      if (audio.state === "suspended") audio.resume(); // iPhone/Safari só libera o som depois de um toque
       let t = audio.currentTime;
       notas.forEach(([freq, dur]) => {
         const o = audio.createOscillator(), g = audio.createGain();
@@ -583,6 +584,11 @@
       if (estado.modo === "relampago" || !estado.respondeu) iniciarRelogio();
     }
   });
+
+  // ---------- App instalável / offline ----------
+  if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
+    window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+  }
 
   // ---------- Início ----------
   atualizarBotaoSom();

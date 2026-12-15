@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sabichão · Jogo de perguntas e respostas</title>
+  <meta name="description" content="Sabichão: jogo de perguntas e respostas em português com 9 categorias, 3 modos de jogo, ajudas e ranking.">
+  <meta name="theme-color" content="#FBF4EA">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23E8772E'/><text x='50' y='72' font-size='64' text-anchor='middle' font-family='Arial Black,Arial' font-weight='900' fill='%23FBF4EA'>?</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <canvas id="confete" aria-hidden="true"></canvas>
+
+  <header class="topo">
+    <button class="marca" data-ir="inicio" aria-label="Voltar ao início">
+      <span class="marca-icone">?</span>
+      <span class="marca-nome">Sabichão</span>
+    </button>
+    <div class="topo-acoes">
+      <button class="botao-icone" id="btnRanking" aria-label="Ver ranking e estatísticas" title="Ranking">🏆</button>
+      <button class="botao-icone" id="btnSom" aria-label="Desligar som" title="Som">🔊</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ INÍCIO ============ -->
+    <section class="tela ativa" id="tela-inicio" aria-labelledby="titulo-inicio">
+      <div class="heroi">
+        <p class="sobretitulo">Jogo de perguntas e respostas</p>
+        <h1 id="titulo-inicio">Quem sabe mais <em>leva</em> o troféu.</h1>
+        <p class="heroi-texto"><span id="totalPerguntas">99</span> perguntas em 9 categorias, três modos de jogo e um ranking para provar quem é o verdadeiro sabichão da turma.</p>
+        <div class="recorde-geral" id="recordeGeral" hidden></div>
+      </div>
+
+      <div class="passo">
+        <h2 class="passo-titulo"><span>1</span> Escolha o modo</h2>
+        <div class="modos" role="radiogroup" aria-label="Modo de jogo">
+          <button class="modo selecionado" role="radio" aria-checked="true" data-modo="classico">
+            <span class="modo-emoji">🎯</span>
+            <strong>Clássico</strong>
+            <small>10 perguntas, do fácil ao difícil. 20 segundos cada.</small>
+          </button>
+          <button class="modo" role="radio" aria-checked="false" data-modo="relampago">
+            <span class="modo-emoji">⚡</span>
+            <strong>Relâmpago</strong>
+            <small>60 segundos. Acertou ganha +2s, errou perde 3s.</small>
+          </button>
+          <button class="modo" role="radio" aria-checked="false" data-modo="sobrevivencia">
+            <span class="modo-emoji">❤️</span>
+            <strong>Sobrevivência</strong>
+            <small>3 vidas. Vai até errar demais. Fica cada vez mais difícil.</small>
+          </button>
+        </div>
+      </div>
+
+      <div class="passo">
+        <h2 class="passo-titulo"><span>2</span> Escolha a categoria</h2>
+        <div class="categorias" id="listaCategorias" role="radiogroup" aria-label="Categoria"></div>
+      </div>
+
+      <div class="comecar-barra">
+        <label class="campo-nome">
+          <span>Seu nome</span>
+          <input type="text" id="nomeJogador" maxlength="16" placeholder="Jogador" autocomplete="nickname">
+        </label>
+        <button class="botao-principal" id="btnComecar">Começar <span aria-hidden="true">→</span></button>
+      </div>
+
+      <p class="dica-teclado">Dica: no jogo, use as teclas <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd> para responder e <kbd>Enter</kbd> para avançar.</p>
+    </section>
+
+    <!-- ============ JOGO ============ -->
+    <section class="tela" id="tela-jogo" aria-label="Partida">
+      <div class="placar">
+        <div class="placar-item">
+          <small id="rotuloProgresso">Pergunta</small>
+          <strong id="progresso">1/10</strong>
+        </div>
+        <div class="placar-item placar-pontos">
+          <small>Pontos</small>
+          <strong id="pontos">0</strong>
+        </div>
+        <div class="placar-item">
+          <small>Sequência</small>
+          <strong id="sequencia"><span id="seqNum">0</span> <span class="mult" id="mult">×1</span></strong>
+        </div>
+        <div class="placar-item" id="boxVidas" hidden>
+          <small>Vidas</small>
+          <strong id="vidas" aria-live="polite">❤️❤️❤️</strong>
+        </div>
+      </div>
+
+      <div class="relogio" role="timer" aria-label="Tempo restante">
+        <div class="relogio-barra" id="barraTempo"></div>
+        <span class="relogio-num" id="numTempo">20</span>
+      </div>
+
+      <article class="cartao-pergunta" id="cartaoPergunta">
+        <div class="pergunta-meta">
+          <span class="etiqueta" id="etiquetaCategoria">Brasil</span>
+          <span class="nivel" id="nivelPergunta" aria-label="Dificuldade">●○○</span>
+        </div>
+        <h2 class="pergunta-texto" id="textoPergunta" aria-live="polite">...</h2>
+        <div class="alternativas" id="alternativas"></div>
+        <div class="voce-sabia" id="voceSabia" hidden>
+          <p class="veredito" id="veredito"></p>
+          <p class="sabia-texto"><strong>Você sabia?</strong> <span id="sabiaTexto"></span></p>
+          <button class="botao-principal botao-proxima" id="btnProxima">Próxima <span aria-hidden="true">→</span></button>
+        </div>
+      </article>
+
+      <div class="ajudas" id="ajudas" aria-label="Ajudas">
+        <button class="ajuda" data-ajuda="meio" title="Remove duas alternativas erradas"><span>½</span> 50/50</button>
+        <button class="ajuda" data-ajuda="pular" title="Troca esta pergunta por outra"><span>↷</span> Pular</button>
+        <button class="ajuda" data-ajuda="tempo" title="Ganha 10 segundos"><span>+10</span> Tempo</button>
+      </div>
+
+      <button class="link-sair" id="btnSair">Desistir da partida</button>
+      <div class="pontos-voando" id="pontosVoando" aria-hidden="true"></div>
+    </section>
+
+    <!-- ============ RESULTADO ============ -->
+    <section class="tela" id="tela-resultado" aria-labelledby="tituloResultado">
+      <div class="resultado-topo">
+        <div class="estrelas" id="estrelas" aria-hidden="true"></div>
+        <p class="sobretitulo" id="resultadoModo">Clássico · Tudo</p>
+        <h1 id="tituloResultado">Mandou bem!</h1>
+        <div class="pontuacao-final"><span id="pontuacaoFinal">0</span><small>pontos</small></div>
+        <p class="selo-recorde" id="seloRecorde" hidden>Novo recorde!</p>
+      </div>
+
+      <div class="numeros">
+        <div><strong id="resAcertos">0/0</strong><small>acertos</small></div>
+        <div><strong id="resPrecisao">0%</strong><small>precisão</small></div>
+        <div><strong id="resSequencia">0</strong><small>maior sequência</small></div>
+        <div><strong id="resTempo">0s</strong><small>tempo médio</small></div>
+      </div>
+
+      <div class="resultado-acoes">
+        <button class="botao-principal" id="btnJogarDeNovo">Jogar de novo</button>
+        <button class="botao-secundario" data-ir="inicio">Mudar modo ou categoria</button>
+        <button class="botao-secundario" id="btnCompartilhar">Copiar resultado</button>
+      </div>
+
+      <div class="revisao" id="revisao">
+        <h2>Revisão das respostas</h2>
+        <ol id="listaRevisao"></ol>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ RANKING ============ -->
+  <dialog id="dialogRanking" aria-labelledby="tituloRanking">
+    <div class="dialog-cabeca">
+      <h2 id="tituloRanking">Ranking</h2>
+      <button class="botao-icone" id="fecharRanking" aria-label="Fechar">✕</button>
+    </div>
+    <div class="abas" role="tablist">
+      <button role="tab" class="aba ativa" data-aba="classico" aria-selected="true">🎯 Clássico</button>
+      <button role="tab" class="aba" data-aba="relampago" aria-selected="false">⚡ Relâmpago</button>
+      <button role="tab" class="aba" data-aba="sobrevivencia" aria-selected="false">❤️ Sobrevivência</button>
+      <button role="tab" class="aba" data-aba="stats" aria-selected="false">📊 Desempenho</button>
+    </div>
+    <div id="conteudoRanking"></div>
+    <button class="link-sair" id="btnZerar">Apagar ranking e estatísticas</button>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <footer class="rodape">Feito por Eduardo · Sabichão 1.0</footer>
+
+  <script src="js/perguntas.js"></script>
+  <script src="js/jogo.js"></script>
+</body>
+</html>
